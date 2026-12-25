@@ -1,0 +1,13 @@
+name: Scheduled guard (replaces local cron)
+on:
+  schedule:
+    - cron: '*/10 * * * *'
+  workflow_dispatch:
+jobs:
+  guard:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - name: Replace with your actual scheduled check
+        run: echo "Move stateless checks / alerts / report generation here; keep browser-login scraping local."

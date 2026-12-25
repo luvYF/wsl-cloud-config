@@ -1,0 +1,7 @@
+# 默认不暴露任何服务；填好 Tunnel ID 并在 Cloudflare Zero Trust 面板配置 ingress
+tunnel: REPLACE_WITH_TUNNEL_ID
+credentials-file: /etc/cloudflared/REPLACE_WITH_TUNNEL_ID.json
+no-autoupdate: true
+
+ingress:
+  - service: http_status:404
