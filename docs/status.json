@@ -1,0 +1,15 @@
+{
+  "updated_at": "2026-12-25T10:49:07+08:00",
+  "target": "https://luvyf.github.io/wsl-cloud-config/",
+  "checks": [
+    {
+      "ts": "2026-12-25T10:49:07+08:00",
+      "url": "https://luvyf.github.io/wsl-cloud-config/",
+      "status": 200,
+      "latency_ms": 1131.2,
+      "bytes": 605,
+      "ok": true,
+      "error": ""
+    }
+  ]
+}

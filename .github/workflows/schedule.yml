@@ -1,4 +1,6 @@
-name: Scheduled guard (replaces local cron)
+name: Scheduled guard (cloud-only, 0 local RAM)
+permissions:
+  contents: write
 on:
   schedule:
     - cron: '*/10 * * * *'
@@ -7,7 +9,31 @@ jobs:
   guard:
     runs-on: ubuntu-latest
     timeout-minutes: 5
+    env:
+      HAS_COLLECT: ${{ secrets.COLLECT_URL != '' && secrets.COOKIES_JSON != '' }}
     steps:
       - uses: actions/checkout@v4
-      - name: Replace with your actual scheduled check
-        run: echo "Move stateless checks / alerts / report generation here; keep browser-login scraping local."
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Stateless check + render dashboard
+        env:
+          TARGET_URL: ${{ vars.TARGET_URL || 'https://luvyf.github.io/wsl-cloud-config/' }}
+        run: python3 scripts/collect.py
+      - name: Optional cookie-authenticated collection
+        if: env.HAS_COLLECT == 'true'
+        uses: browser-actions/setup-chrome@v1
+      - name: Run browser collector
+        if: env.HAS_COLLECT == 'true'
+        env:
+          COLLECT_URL: ${{ secrets.COLLECT_URL }}
+          COOKIES_JSON: ${{ secrets.COOKIES_JSON }}
+        run: |
+          pip install -q playwright
+          python3 scripts/collect_browser.py
+      - name: Commit results back to main
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add docs/
+          git diff --cached --quiet || { git commit -m "chore: scheduled collection $(date -u +%FT%TZ)"; git push; }
