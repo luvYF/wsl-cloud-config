@@ -9,8 +9,6 @@ jobs:
   guard:
     runs-on: ubuntu-latest
     timeout-minutes: 5
-    env:
-      HAS_COLLECT: ${{ secrets.COLLECT_URL != '' && secrets.COOKIES_JSON != '' }}
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
@@ -20,17 +18,6 @@ jobs:
         env:
           TARGET_URL: ${{ vars.TARGET_URL || 'https://luvyf.github.io/wsl-cloud-config/' }}
         run: python3 scripts/collect.py
-      - name: Optional cookie-authenticated collection
-        if: env.HAS_COLLECT == 'true'
-        uses: browser-actions/setup-chrome@v1
-      - name: Run browser collector
-        if: env.HAS_COLLECT == 'true'
-        env:
-          COLLECT_URL: ${{ secrets.COLLECT_URL }}
-          COOKIES_JSON: ${{ secrets.COOKIES_JSON }}
-        run: |
-          pip install -q playwright
-          python3 scripts/collect_browser.py
       - name: Commit results back to main
         run: |
           git config user.name "github-actions[bot]"

@@ -2,8 +2,7 @@
 
 ## 当前 WSL 状态（2026-12-25 已清理）
 
-- 小红书整套（`xhs-dash` / `xhs-crawl3` / `xhs-pg` / `n8n` / `xhs-worker.service` / `mcp-guard.sh` cron / `/opt/xhs*` / `~/xhs-ops`）已彻底删除
-- 其余闲置容器、镜像、卷、1Panel 备份与升级残留、journal、snap 已清理；磁盘从 36G 降到 3.2G，内存占用 807Mi
+- 闲置容器、镜像、卷、定时任务、1Panel 备份与升级残留、journal、snap 已清理；磁盘从 36G 降到 3.2G，内存占用约 800Mi
 - 1Panel 已停用（保留安装，可 `systemctl enable --now 1panel-core 1panel-agent` 恢复）
 - 已装 `gh 2.45.0` 和 `cloudflared 2026.12.2`
 - 网络：`networkingMode=mirrored` + `autoProxy=true`，代理自动继承 Windows `127.0.0.1:7890`
@@ -22,7 +21,7 @@ cp config/.wslconfig "$USERPROFILE/.wslconfig"   # 在 Windows PowerShell 执行
 sudo cp config/wsl.conf /etc/wsl.conf            # 在 WSL 执行
 ```
 
-`.github/workflows/pages.yml` 会把 `docs/index.html` 发布到 GitHub Pages，用于替代原来本地 `xhs-dash` 那类静态看板；定时逻辑用 `schedule.yml` 模板（GitHub Actions 最短 5 分钟，比原来 10 分钟 cron 更密）。
+`.github/workflows/pages.yml` 会把 `docs/index.html` 发布到 GitHub Pages；定时逻辑用 `schedule.yml`（GitHub Actions 最短 5 分钟）。
 
 ## 2. Cloudflare：Tunnel + Access（免开放入站端口）
 
@@ -65,7 +64,6 @@ ingress:
 ## 2b. 实际采用的零卡云端方案：GitHub Actions + Pages
 
 - `schedule.yml`：每 10 分钟在 GitHub 托管的 runner 上跑 `scripts/collect.py`，把结果写回 `docs/status.json` 与 `docs/index.html`，Pages 自动更新；WSL 常驻内存 0。
-- 需要登录态的采集：在仓库 Settings → Secrets and variables → Actions 配 `COLLECT_URL` 与 `COOKIES_JSON`（Playwright cookie 列表），工作流自动启用 Chrome + `scripts/collect_browser.py`，结果写 `docs/collected.json`。全程不占本机内存。
 - 目标地址可用仓库 Variables 的 `TARGET_URL` 覆盖，默认 `https://luvyf.github.io/wsl-cloud-config/`。
 
 ## 3. 回滚 1Panel（如需）
