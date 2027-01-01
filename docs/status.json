@@ -1,7 +1,16 @@
 {
-  "updated_at": "2027-01-01T16:37:29+00:00",
+  "updated_at": "2027-01-01T22:27:48+00:00",
   "target": "https://luvyf.github.io/wsl-cloud-config/",
   "checks": [
+    {
+      "ts": "2027-01-01T22:27:48+00:00",
+      "url": "https://luvyf.github.io/wsl-cloud-config/",
+      "status": 200,
+      "latency_ms": 245.2,
+      "bytes": 1190,
+      "ok": true,
+      "error": ""
+    },
     {
       "ts": "2027-01-01T16:37:29+00:00",
       "url": "https://luvyf.github.io/wsl-cloud-config/",
@@ -260,15 +269,6 @@
       "status": 200,
       "latency_ms": 249.7,
       "bytes": 1190,
-      "ok": true,
-      "error": ""
-    },
-    {
-      "ts": "2026-12-25T02:49:59+00:00",
-      "url": "https://luvyf.github.io/wsl-cloud-config/",
-      "status": 200,
-      "latency_ms": 171.4,
-      "bytes": 1098,
       "ok": true,
       "error": ""
     }
